@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Finance Manager</title>
+  <link rel="stylesheet" href="ai-thon.css" />
+  <script src="script.js"></script>
+</head>
+<body>
+  <header>
+    <h1>📊 Student Finance Manager</h1>
+  </header>
+
+  <main>
+    <!-- API Config -->
+    <section class="config">
+      <label>
+        <span>API Base URL:</span>
+        <input id="apiBaseInput" type="text" placeholder="http://localhost:8000" />
+      </label>
+      <label>
+        <span>Auth Token (optional):</span>
+        <input id="tokenInput" type="password" placeholder="Bearer token if using JWT" />
+      </label>
+      <button id="saveConfigBtn">Save</button>
+      <small id="configStatus"></small>
+    </section>
+
+    <!-- Overview Cards -->
+    <section class="cards">
+      <div class="card">
+        <h3>Total Spend (This Month)</h3>
+        <p id="totalSpend">—</p>
+      </div>
+      <div class="card">
+        <h3>Projected Spend</h3>
+        <p id="projectedSpend">—</p>
+      </div>
+      <div class="card">
+        <h3>Goals Progress</h3>
+        <p id="goalProgress">—</p>
+      </div>
+    </section>
+
+    <!-- Chart -->
+    <section class="chart-section">
+      <div class="section-header">
+        <h2>Spending by Category</h2>
+        <button id="refreshBtn">Refresh</button>
+      </div>
+      <canvas id="categoryChart" width="400" height="200"></canvas>
+      <div id="loadStatus" class="muted"></div>
+    </section>
+
+    <!-- Alerts -->
+    <section class="alerts">
+      <h2>Budget Alerts</h2>
+      <ul id="alertsList"></ul>
+    </section>
+
+    <!-- Add Transaction -->
+    <section class="form-section">
+      <h2>Add transaction</h2>
+      <form id="txForm">
+        <div class="grid">
+          <label>
+            <span>Date</span>
+            <input name="date" type="date" required />
+          </label>
+          <label>
+            <span>Amount</span>
+            <input name="amount" type="number" step="0.01" required />
+          </label>
+          <label>
+            <span>Merchant</span>
+            <input name="merchant" type="text" placeholder="e.g., Swiggy" />
+          </label>
+          <label>
+            <span>Description</span>
+            <input name="description" type="text" placeholder="Pizza order" />
+          </label>
+        </div>
+        <button type="submit">Add</button>
+        <small id="txStatus"></small>
+      </form>
+    </section>
+
+    <!-- Transactions -->
+    <section class="transactions">
+      <h2>Recent Transactions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Merchant</th>
+            <th>Category</th>
+            <th style="text-align:right;">Amount</th>
+          </tr>
+        </thead>
+        <tbody id="transactionsTable"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Student Finance Manager</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <button><a href="sample.html">clickme</a></button>
+  
+</body>
+</html>
